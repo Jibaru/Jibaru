@@ -1,7 +1,6 @@
 <b>I'm Ignacio Rueda</b> [<i>Systems' Engineer</i>]
 
-> I'm working as a backend developer.
-> Currently learning about software architectures.
+> I'm a builder who trust in AI
 
 > [Portfolio](https://jibaru.github.io/portfolio/)
 
