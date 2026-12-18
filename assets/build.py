@@ -15,9 +15,8 @@ def icon_path(slug):
 import random
 rnd = random.Random(39)
 
-def frame(w, h, body, style="", tilt=0, tape=None, lit=0.0, avoid=(), pad=None):
-    """Card on a dot grid. tilt/tape turn it into a pinned gallery piece."""
-    pad = (18 if (tilt or tape) else 0) if pad is None else pad
+def frame(w, h, body, style="", tilt=0, tape=None, lit=0.0, avoid=(), pad=None, cap=None):
+    """Card on a dot grid. With `cap` it becomes a polaroid: white frame, tinted photo, caption strip."""
     squares = []
     for gx in range(w // 14):
         for gy in range(h // 14):
@@ -27,19 +26,33 @@ def frame(w, h, body, style="", tilt=0, tape=None, lit=0.0, avoid=(), pad=None):
             col = PINK if rnd.random() < 0.25 else TEAL
             squares.append(f'<rect class="lit" x="{x-5}" y="{y-5}" width="10" height="10" rx="2.5" fill="{col}" '
                            f'style="animation-delay:{-rnd.random()*6:.2f}s;animation-duration:{4+rnd.random()*4:.1f}s"/>')
-    shadow = f'<rect x="3" y="6" width="{w}" height="{h}" rx="14" fill="{TXT}" opacity=".07"/>' if pad else ""
-    tape_el = (f'<rect x="{w/2-34}" y="-9" width="68" height="18" rx="2" fill="{tape}" opacity=".55" '
-               f'transform="rotate({-tilt*3:.1f} {w/2} 0)"/>') if tape else ""
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w+2*pad}" height="{h+2*pad}" viewBox="0 0 {w+2*pad} {h+2*pad}" font-family="{FONT}">
+    m, ch = (12, 42) if cap else (0, 0)
+    ow, oh = w + 2 * m, h + m + ch if cap else h
+    pad = (34 if cap else 18 if (tilt or tape) else 0) if pad is None else pad
+    shadow = f'<rect x="4" y="8" width="{ow}" height="{oh}" rx="{8 if cap else 14}" fill="{TXT}" opacity=".08"/>' if pad else ""
+    tape_el = ""
+    if tape and cap:
+        tape_el = (f'<rect x="-22" y="-9" width="84" height="20" rx="2" fill="{tape}" opacity=".6" transform="rotate(-32 20 0)"/>'
+                   f'<rect x="{ow-62}" y="-9" width="84" height="20" rx="2" fill="{tape}" opacity=".6" transform="rotate(32 {ow-20} 0)"/>')
+    elif tape:
+        tape_el = f'<rect x="{w/2-34}" y="-9" width="68" height="18" rx="2" fill="{tape}" opacity=".55" transform="rotate({-tilt*3:.1f} {w/2} 0)"/>'
+    if cap:
+        card = (f'<rect x=".5" y=".5" width="{ow-1}" height="{oh-1}" rx="8" fill="{CARD}" stroke="{LINE}"/>'
+                f'<rect x="{m}" y="{m}" width="{w}" height="{h}" rx="5" fill="#eef7f6"/>'
+                f'<rect x="{m}" y="{m}" width="{w}" height="{h}" rx="5" fill="url(#dg)"/>'
+                f'<text x="{m+4}" y="{oh-16}" font-size="12" class="m">{cap[0]}</text>'
+                f'<text x="{ow-m-4}" y="{oh-16}" font-size="11" class="d" text-anchor="end">{cap[1]}</text>')
+    else:
+        card = (f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="14" fill="{CARD}" stroke="{LINE}"/>'
+                f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="13" fill="url(#dg)"/>')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{ow+2*pad}" height="{oh+2*pad}" viewBox="0 0 {ow+2*pad} {oh+2*pad}" font-family="{FONT}">
 <style>text{{fill:{TXT}}} .m{{fill:{MUTED}}} .d{{fill:{DIM}}} .t{{fill:{TEAL}}} .p{{fill:{PINK}}}
 .lit{{opacity:0;animation-name:tw;animation-iteration-count:infinite;animation-timing-function:ease-in-out}}
 @keyframes tw{{0%,100%{{opacity:0}}40%,60%{{opacity:.85}}}}{style}</style>
 <defs><pattern id="dg" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.4" fill="{LINE}"/></pattern></defs>
-<g transform="translate({pad} {pad}) rotate({tilt} {w/2} {h/2})">{shadow}
-<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="14" fill="{CARD}" stroke="{LINE}"/>
-<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="13" fill="url(#dg)"/>
-{''.join(squares)}
-{body}
+<g transform="translate({pad} {pad}) rotate({tilt} {ow/2} {oh/2})">{shadow}{card}
+<g transform="translate({m} {m})">{''.join(squares)}
+{body}</g>
 {tape_el}</g>
 </svg>'''
 
@@ -81,7 +94,7 @@ header = frame(W, 200, f'''
 ''', f''' .cur{{animation:blink 1.1s steps(1) infinite}} @keyframes blink{{50%{{opacity:0}}}}
 .ring{{transform-box:fill-box;transform-origin:50% 50%;animation:ring 2.4s ease-out infinite}}
 @keyframes ring{{from{{transform:scale(1);opacity:.6}}to{{transform:scale(1.18,1.5);opacity:0}}}}''',
-    tilt=-0.7, tape=TEAL, lit=0.1, avoid=[(0, 0, 600, 200), (606, 62, 796, 160)])
+    tilt=-1.4, tape=TEAL, lit=0.1, cap=("fig. 01 — whoami", "jibaru.dev ↗"), avoid=[(0, 0, 600, 200), (606, 62, 796, 160)])
 save("header.svg", header)
 
 # ---------- stack invaders ----------
@@ -150,7 +163,7 @@ stack = frame(W, GH, f'''
 <line x1="28" y1="{GH-14}" x2="{W-28}" y2="{GH-14}" stroke="{LINE}" stroke-dasharray="2 5"/>
 ''', f''' .bob{{animation:bob 1.6s ease-in-out infinite alternate}} @keyframes bob{{from{{transform:translateY(-3px)}}to{{transform:translateY(3px)}}}}
 ''' + "\n".join(css),
-    tilt=0.6, tape=PINK, lit=0.05, avoid=[(0, 0, 840, 44), (120, 52, 720, 160), (100, 180, 740, 250)])
+    tilt=1.1, tape=PINK, lit=0.05, cap=("fig. 02 — stack invaders", "insert coin ▸"), avoid=[(0, 0, 840, 44), (120, 52, 720, 160), (100, 180, 740, 250)])
 save("stack.svg", stack)
 
 # ---------- video gallery: scattered polaroids ----------
