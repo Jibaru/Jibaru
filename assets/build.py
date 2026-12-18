@@ -12,11 +12,35 @@ def icon_path(slug):
     svg = urllib.request.urlopen(urllib.request.Request(f"https://cdn.simpleicons.org/{slug}", headers={"User-Agent": "curl/8"})).read().decode()
     return re.search(r'<path d="([^"]+)"', svg).group(1)
 
-def frame(w, h, body, style=""):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="{FONT}">
-<style>text{{fill:{TXT}}} .m{{fill:{MUTED}}} .d{{fill:{DIM}}} .t{{fill:{TEAL}}} .p{{fill:{PINK}}}{style}</style>
+import random
+rnd = random.Random(39)
+
+def frame(w, h, body, style="", tilt=0, tape=None, lit=0.0, avoid=(), pad=None):
+    """Card on a dot grid. tilt/tape turn it into a pinned gallery piece."""
+    pad = (18 if (tilt or tape) else 0) if pad is None else pad
+    squares = []
+    for gx in range(w // 14):
+        for gy in range(h // 14):
+            x, y = 7 + gx * 14, 7 + gy * 14
+            if any(a <= x <= c and b <= y <= d for a, b, c, d in avoid) or rnd.random() >= lit:
+                continue
+            col = PINK if rnd.random() < 0.25 else TEAL
+            squares.append(f'<rect class="lit" x="{x-5}" y="{y-5}" width="10" height="10" rx="2.5" fill="{col}" '
+                           f'style="animation-delay:{-rnd.random()*6:.2f}s;animation-duration:{4+rnd.random()*4:.1f}s"/>')
+    shadow = f'<rect x="3" y="6" width="{w}" height="{h}" rx="14" fill="{TXT}" opacity=".07"/>' if pad else ""
+    tape_el = (f'<rect x="{w/2-34}" y="-9" width="68" height="18" rx="2" fill="{tape}" opacity=".55" '
+               f'transform="rotate({-tilt*3:.1f} {w/2} 0)"/>') if tape else ""
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w+2*pad}" height="{h+2*pad}" viewBox="0 0 {w+2*pad} {h+2*pad}" font-family="{FONT}">
+<style>text{{fill:{TXT}}} .m{{fill:{MUTED}}} .d{{fill:{DIM}}} .t{{fill:{TEAL}}} .p{{fill:{PINK}}}
+.lit{{opacity:0;animation-name:tw;animation-iteration-count:infinite;animation-timing-function:ease-in-out}}
+@keyframes tw{{0%,100%{{opacity:0}}40%,60%{{opacity:.85}}}}{style}</style>
+<defs><pattern id="dg" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.4" fill="{LINE}"/></pattern></defs>
+<g transform="translate({pad} {pad}) rotate({tilt} {w/2} {h/2})">{shadow}
 <rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="14" fill="{CARD}" stroke="{LINE}"/>
+<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="13" fill="url(#dg)"/>
+{''.join(squares)}
 {body}
+{tape_el}</g>
 </svg>'''
 
 def save(name, svg): (OUT / name).write_text(svg)
@@ -41,22 +65,9 @@ def brand_icon(path, x, y, s=18, color=TEAL):
 def esc(s): return s.replace("&", "&amp;").replace("<", "&lt;")
 
 W = 840
-import random
-rnd = random.Random(39)
 
 # ---------- header ----------
-dots, lit = [], []
-for gx in range(19):
-    for gy in range(11):
-        x, y = 560 + gx * 14, 26 + gy * 14
-        fade = max(0, 1 - abs(gx - 9) / 11)
-        dots.append(f'<circle cx="{x}" cy="{y}" r="1.6" fill="{LINE}" opacity="{0.35 + 0.65 * fade:.2f}"/>')
-        if rnd.random() < 0.1 and not (606 < x < 796 and 62 < y < 160):
-            col = PINK if rnd.random() < 0.25 else TEAL
-            lit.append(f'<rect class="lit" x="{x-5}" y="{y-5}" width="10" height="10" rx="2.5" fill="{col}" '
-                       f'style="animation-delay:{-rnd.random()*6:.2f}s;animation-duration:{4+rnd.random()*4:.1f}s"/>')
 header = frame(W, 200, f'''
-{''.join(dots)}{''.join(lit)}
 <text x="40" y="56" font-size="13" class="d"><tspan class="t">$</tspan> whoami</text>
 <text x="40" y="102" font-size="40" font-weight="800" textLength="312" lengthAdjust="spacingAndGlyphs">Ignacio Rueda</text>
 <rect class="cur" x="362" y="72" width="18" height="34" rx="2" fill="{TEAL}"/>
@@ -68,10 +79,9 @@ header = frame(W, 200, f'''
 <rect x="636" y="130" width="128" height="22" rx="11" fill="{CARD}"/>
 <text x="700" y="145" font-size="11" text-anchor="middle" class="m">about · talks · wins</text>
 ''', f''' .cur{{animation:blink 1.1s steps(1) infinite}} @keyframes blink{{50%{{opacity:0}}}}
-.lit{{opacity:0;animation-name:tw;animation-iteration-count:infinite;animation-timing-function:ease-in-out}}
-@keyframes tw{{0%,100%{{opacity:0}}40%,60%{{opacity:.85}}}}
 .ring{{transform-box:fill-box;transform-origin:50% 50%;animation:ring 2.4s ease-out infinite}}
-@keyframes ring{{from{{transform:scale(1);opacity:.6}}to{{transform:scale(1.18,1.5);opacity:0}}}}''')
+@keyframes ring{{from{{transform:scale(1);opacity:.6}}to{{transform:scale(1.18,1.5);opacity:0}}}}''',
+    tilt=-0.7, tape=TEAL, lit=0.1, avoid=[(0, 0, 600, 200), (606, 62, 796, 160)])
 save("header.svg", header)
 
 # ---------- stack invaders ----------
@@ -130,20 +140,17 @@ for k, (r, c) in enumerate(shots):
                f"{pct(t+0.22)}{{opacity:1;transform:translateY({y1-y0}px)}}}}.l{k}{{opacity:0;animation:l{k} {T}s linear infinite}}")
     lasers.append(f'<rect class="l{k}" x="{cols[c]-1.5}" y="{y0-14}" width="3" height="14" rx="1.5" fill="{PINK}"/>')
 
-stars = "".join(f'<circle class="star" cx="{rnd.randint(30, 810)}" cy="{rnd.randint(50, 230)}" r="{rnd.choice([1, 1.3])}" fill="{DIM}" '
-                f'style="animation-delay:{-rnd.random()*3:.2f}s"/>' for _ in range(34))
 ship = (f'<g class="ship"><g transform="translate(0 214)">'
         f'<path d="M-15 9h30v-6h-5v-4h-5v-7h-10v7h-5v4h-5z" fill="{TEAL}"/>'
         f'<rect x="-2" y="-12" width="4" height="6" fill="{PINK}"/></g></g>')
 stack = frame(W, GH, f'''
-{stars}
 {line_icon("code", 28, 20, 16)}<text x="52" y="33" font-size="11" class="d" letter-spacing="2">STACK INVADERS</text>
 <text x="812" y="33" font-size="11" class="d" text-anchor="end" letter-spacing="2">HI-SCORE <tspan class="t">039390</tspan></text>
 {''.join(inv)}{''.join(lasers)}{ship}
 <line x1="28" y1="{GH-14}" x2="{W-28}" y2="{GH-14}" stroke="{LINE}" stroke-dasharray="2 5"/>
 ''', f''' .bob{{animation:bob 1.6s ease-in-out infinite alternate}} @keyframes bob{{from{{transform:translateY(-3px)}}to{{transform:translateY(3px)}}}}
-.star{{animation:tw2 3s ease-in-out infinite alternate}} @keyframes tw2{{from{{opacity:.2}}to{{opacity:1}}}}
-''' + "\n".join(css))
+''' + "\n".join(css),
+    tilt=0.6, tape=PINK, lit=0.05, avoid=[(0, 0, 840, 44), (120, 52, 720, 160), (100, 180, 740, 250)])
 save("stack.svg", stack)
 
 # ---------- video gallery: scattered polaroids ----------
@@ -165,10 +172,10 @@ for i, (vid, title, cap, rot, dx, dy, tape) in enumerate(VIDEOS):
 <style>text{{fill:{TXT}}} .m{{fill:{MUTED}}}
 .card{{transform-box:fill-box;transform-origin:50% 50%;animation:sway 7s ease-in-out {-i*1.3:.1f}s infinite alternate}}
 @keyframes sway{{from{{transform:rotate({rot}deg) translateY(0)}}to{{transform:rotate({rot*0.55:.2f}deg) translateY(-4px)}}}}</style>
-<defs><clipPath id="c"><rect x="10" y="10" width="{PW-20}" height="{(PW-20)*9/16:.1f}" rx="4"/></clipPath></defs>
+<defs><pattern id="dg" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.4" fill="{LINE}"/></pattern><clipPath id="c"><rect x="10" y="10" width="{PW-20}" height="{(PW-20)*9/16:.1f}" rx="4"/></clipPath></defs>
 <g transform="translate({dx} {dy})"><g class="card">
 <rect x="3" y="6" width="{PW}" height="{PH}" rx="6" fill="{TXT}" opacity=".08"/>
-<rect x=".5" y=".5" width="{PW-1}" height="{PH-1}" rx="6" fill="{CARD}" stroke="{LINE}"/>
+<rect x=".5" y=".5" width="{PW-1}" height="{PH-1}" rx="6" fill="{CARD}" stroke="{LINE}"/><rect x="1" y="1" width="{PW-2}" height="{PH-2}" rx="5" fill="url(#dg)"/>
 <image href="data:image/jpeg;base64,{b64}" x="10" y="10" width="{PW-20}" height="{(PW-20)*9/16:.1f}" clip-path="url(#c)" preserveAspectRatio="xMidYMid slice"/>
 <circle cx="{cx}" cy="{10+(PW-20)*9/32:.1f}" r="15" fill="{CARD}" opacity=".9"/>
 <path d="M{cx-4} {10+(PW-20)*9/32-7:.1f}l11 7-11 7z" fill="{PINK}"/>
@@ -180,11 +187,10 @@ for i, (vid, title, cap, rot, dx, dy, tape) in enumerate(VIDEOS):
 
 # ---------- social buttons ----------
 LINKEDIN = "M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm2.5 7v8h2.6v-8zm1.3-4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM11 10v8h2.6v-4.2c0-1.1.4-1.9 1.5-1.9s1.4.9 1.4 2V18H19v-4.8c0-2.4-1.3-3.4-3-3.4-1.3 0-2.1.7-2.4 1.3V10z"
-GLOBE = None
-for slug in ["web", "linkedin", "x", "youtube", "instagram", "codechef", "stackoverflow"]:
+for n, slug in enumerate(["web", "linkedin", "x", "youtube", "instagram", "codechef", "stackoverflow"]):
     if slug == "web":
         ic = line_icon("globe", 12, 12, 20)
     else:
         ic = brand_icon(LINKEDIN if slug == "linkedin" else icon_path(slug), 12, 12, 20)
-    save(f"s-{slug}.svg", frame(44, 44, ic))
+    save(f"s-{slug}.svg", frame(44, 44, ic, tilt=(-5, 4, -3, 5, -4, 3, -5)[n], pad=6))
 print("ok")
