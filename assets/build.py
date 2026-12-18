@@ -15,7 +15,7 @@ def icon_path(slug):
 import random
 rnd = random.Random(39)
 
-def frame(w, h, body, style="", tilt=0, tape=None, lit=0.0, avoid=(), pad=None, cap=None):
+def frame(w, h, body, style="", tilt=0, tape=None, lit=0.0, avoid=(), pad=None, cap=None, photo="#eef7f6", grid=True):
     """Card on a dot grid. With `cap` it becomes a polaroid: white frame, tinted photo, caption strip."""
     squares = []
     for gx in range(w // 14):
@@ -38,9 +38,11 @@ def frame(w, h, body, style="", tilt=0, tape=None, lit=0.0, avoid=(), pad=None, 
         tape_el = f'<rect x="{w/2-34}" y="-9" width="68" height="18" rx="2" fill="{tape}" opacity=".55" transform="rotate({-tilt*3:.1f} {w/2} 0)"/>'
     if cap:
         card = (f'<rect x=".5" y=".5" width="{ow-1}" height="{oh-1}" rx="8" fill="{CARD}" stroke="{LINE}"/>'
-                f'<rect x="{m}" y="{m}" width="{w}" height="{h}" rx="5" fill="#eef7f6"/>'
-                f'<rect x="{m}" y="{m}" width="{w}" height="{h}" rx="5" fill="url(#dg)"/>'
-                f'<text x="{m+4}" y="{oh-16}" font-size="12" class="m">{cap[0]}</text>'
+                f'<rect x="{m}" y="{m}" width="{w}" height="{h}" rx="5" fill="{photo}"/>'
+                + (f'<rect x="{m}" y="{m}" width="{w}" height="{h}" rx="5" fill="url(#dg)"/>' if grid else
+                   f'<rect x="{m}" y="{m}" width="{w}" height="{h}" rx="5" fill="url(#scan)"/>'
+                   f'<rect x="{m}" y="{m}" width="{w}" height="{h}" rx="5" fill="url(#vig)"/>')
+                + f'<text x="{m+4}" y="{oh-16}" font-size="12" class="m">{cap[0]}</text>'
                 f'<text x="{ow-m-4}" y="{oh-16}" font-size="11" class="d" text-anchor="end">{cap[1]}</text>')
     else:
         card = (f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="14" fill="{CARD}" stroke="{LINE}"/>'
@@ -49,7 +51,9 @@ def frame(w, h, body, style="", tilt=0, tape=None, lit=0.0, avoid=(), pad=None, 
 <style>text{{fill:{TXT}}} .m{{fill:{MUTED}}} .d{{fill:{DIM}}} .t{{fill:{TEAL}}} .p{{fill:{PINK}}}
 .lit{{opacity:0;animation-name:tw;animation-iteration-count:infinite;animation-timing-function:ease-in-out}}
 @keyframes tw{{0%,100%{{opacity:0}}40%,60%{{opacity:.85}}}}{style}</style>
-<defs><pattern id="dg" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.4" fill="{LINE}"/></pattern></defs>
+<defs><pattern id="dg" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.4" fill="{LINE}"/></pattern>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.2" fill="#ffffff" opacity=".035"/></pattern>
+<radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".45"/></radialGradient></defs>
 <g transform="translate({pad} {pad}) rotate({tilt} {ow/2} {oh/2})">{shadow}{card}
 <g transform="translate({m} {m})">{''.join(squares)}
 {body}</g>
@@ -98,13 +102,14 @@ header = frame(W, 200, f'''
 save("header.svg", header)
 
 # ---------- stack invaders ----------
+G = "#4fd6cb"  # arcade-screen teal, brighter so logos pop on the dark CRT
 CUSTOM = {  # monochrome glyphs (24x24) for logos simple-icons doesn't ship
-    "aws": f'<text x="12" y="13" font-size="10.5" font-weight="800" text-anchor="middle" style="fill:{TEAL}" font-family="Arial,Helvetica,sans-serif">aws</text>'
-           f'<path d="M3.5 16.5q8.5 4.5 17 0M17.5 15.2l3 1.3-1.6 2.8" fill="none" stroke="{TEAL}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
-    "kinesis": f'<path d="M2 7c3.3-3 6.7 3 10 0s6.7 3 10 0M2 12c3.3-3 6.7 3 10 0s6.7 3 10 0M2 17c3.3-3 6.7 3 10 0s6.7 3 10 0" fill="none" stroke="{TEAL}" stroke-width="2.6" stroke-linecap="round"/>',
-    "sqs": f'<rect x="1.5" y="6" width="5.5" height="12" rx="1.5" fill="{TEAL}"/><rect x="9.25" y="6" width="5.5" height="12" rx="1.5" fill="{TEAL}" opacity=".7"/>'
-           f'<rect x="17" y="6" width="5.5" height="12" rx="1.5" fill="none" stroke="{TEAL}" stroke-width="1.6"/>',
-    "grpc": f'<text x="12" y="15.5" font-size="9.5" font-weight="800" text-anchor="middle" style="fill:{TEAL}" font-family="Arial,Helvetica,sans-serif">gRPC</text>',
+    "aws": f'<text x="12" y="13" font-size="10.5" font-weight="800" text-anchor="middle" style="fill:{G}" font-family="Arial,Helvetica,sans-serif">aws</text>'
+           f'<path d="M3.5 16.5q8.5 4.5 17 0M17.5 15.2l3 1.3-1.6 2.8" fill="none" stroke="{G}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+    "kinesis": f'<path d="M2 7c3.3-3 6.7 3 10 0s6.7 3 10 0M2 12c3.3-3 6.7 3 10 0s6.7 3 10 0M2 17c3.3-3 6.7 3 10 0s6.7 3 10 0" fill="none" stroke="{G}" stroke-width="2.6" stroke-linecap="round"/>',
+    "sqs": f'<rect x="1.5" y="6" width="5.5" height="12" rx="1.5" fill="{G}"/><rect x="9.25" y="6" width="5.5" height="12" rx="1.5" fill="{G}" opacity=".7"/>'
+           f'<rect x="17" y="6" width="5.5" height="12" rx="1.5" fill="none" stroke="{G}" stroke-width="1.6"/>',
+    "grpc": f'<text x="12" y="15.5" font-size="9.5" font-weight="800" text-anchor="middle" style="fill:{G}" font-family="Arial,Helvetica,sans-serif">gRPC</text>',
 }
 STACK = ["go", "typescript", "nextdotjs", "react", "docker", "aws", "kinesis", "sqs",
          "grpc", "mongodb", "mysql", "redis", "php", "googlegemini", "claude", "clerk"]
@@ -120,7 +125,7 @@ for k, (r, c) in enumerate(shots):
 for i, slug in enumerate(STACK):
     r, c = divmod(i, 8)
     x, y = cols[c], rows[r]
-    glyph = CUSTOM.get(slug) or f'<path fill="{TEAL}" d="{icon_path(slug)}"/>'
+    glyph = CUSTOM.get(slug) or f'<path fill="{G}" d="{icon_path(slug)}"/>'
     hit = ""
     if (r, c) in hit_at:
         th = hit_at[(r, c)]
@@ -153,17 +158,21 @@ for k, (r, c) in enumerate(shots):
                f"{pct(t+0.22)}{{opacity:1;transform:translateY({y1-y0}px)}}}}.l{k}{{opacity:0;animation:l{k} {T}s linear infinite}}")
     lasers.append(f'<rect class="l{k}" x="{cols[c]-1.5}" y="{y0-14}" width="3" height="14" rx="1.5" fill="{PINK}"/>')
 
+stars = "".join(f'<circle class="star" cx="{rnd.randint(20, 820)}" cy="{rnd.randint(44, 236)}" r="{rnd.choice([.8, 1, 1.3])}" fill="#cfe3e0" '
+                f'style="animation-delay:{-rnd.random()*3:.2f}s"/>' for _ in range(40))
 ship = (f'<g class="ship"><g transform="translate(0 214)">'
-        f'<path d="M-15 9h30v-6h-5v-4h-5v-7h-10v7h-5v4h-5z" fill="{TEAL}"/>'
+        f'<path d="M-15 9h30v-6h-5v-4h-5v-7h-10v7h-5v4h-5z" fill="{G}"/>'
         f'<rect x="-2" y="-12" width="4" height="6" fill="{PINK}"/></g></g>')
 stack = frame(W, GH, f'''
-{line_icon("code", 28, 20, 16)}<text x="52" y="33" font-size="11" class="d" letter-spacing="2">STACK INVADERS</text>
+{stars}
+{line_icon("code", 28, 20, 16, G)}<text x="52" y="33" font-size="11" class="d" letter-spacing="2">STACK INVADERS</text>
 <text x="812" y="33" font-size="11" class="d" text-anchor="end" letter-spacing="2">HI-SCORE <tspan class="t">039390</tspan></text>
 {''.join(inv)}{''.join(lasers)}{ship}
-<line x1="28" y1="{GH-14}" x2="{W-28}" y2="{GH-14}" stroke="{LINE}" stroke-dasharray="2 5"/>
-''', f''' .bob{{animation:bob 1.6s ease-in-out infinite alternate}} @keyframes bob{{from{{transform:translateY(-3px)}}to{{transform:translateY(3px)}}}}
+<line x1="28" y1="{GH-14}" x2="{W-28}" y2="{GH-14}" stroke="#2a3d44" stroke-dasharray="2 5"/>
+''', f''' .star{{animation:tw2 2.6s ease-in-out infinite alternate}} @keyframes tw2{{from{{opacity:.15}}to{{opacity:.8}}}}
+.bob{{animation:bob 1.6s ease-in-out infinite alternate}} @keyframes bob{{from{{transform:translateY(-3px)}}to{{transform:translateY(3px)}}}}
 ''' + "\n".join(css),
-    tilt=1.1, tape=PINK, lit=0.05, cap=("fig. 02 — stack invaders", "insert coin ▸"), avoid=[(0, 0, 840, 44), (120, 52, 720, 160), (100, 180, 740, 250)])
+    tilt=1.1, tape=PINK, lit=0.0, cap=("fig. 02 — stack invaders", "insert coin ▸"), photo="#0e1a1f", grid=False, avoid=[(0, 0, 840, 44), (120, 52, 720, 160), (100, 180, 740, 250)])
 save("stack.svg", stack)
 
 # ---------- video gallery: scattered polaroids ----------

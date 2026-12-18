@@ -2,7 +2,9 @@
 <style>text{fill:#13292b} .m{fill:#557073} .d{fill:#8aa3a5} .t{fill:#1fa99e} .p{fill:#e12885}
 .lit{opacity:0;animation-name:tw;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
 @keyframes tw{0%,100%{opacity:0}40%,60%{opacity:.85}}</style>
-<defs><pattern id="dg" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.4" fill="#cfe3e0"/></pattern></defs>
+<defs><pattern id="dg" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.4" fill="#cfe3e0"/></pattern>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.2" fill="#ffffff" opacity=".035"/></pattern>
+<radialGradient id="vig" cx="50%" cy="45%" r="75%"><stop offset="55%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".45"/></radialGradient></defs>
 <g transform="translate(6 6) rotate(-3 22.0 22.0)"><rect x="4" y="8" width="44" height="44" rx="14" fill="#13292b" opacity=".08"/><rect x=".5" y=".5" width="43" height="43" rx="14" fill="#fbfefd" stroke="#cfe3e0"/><rect x="1" y="1" width="42" height="42" rx="13" fill="url(#dg)"/>
 <g transform="translate(0 0)">
 <path transform="translate(12 12) scale(0.8333333333333334)" fill="#1fa99e" d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></g>
