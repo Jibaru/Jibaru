@@ -1,25 +1,27 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=24&pause=1200&color=00ADD8&center=true&vCenter=true&width=520&lines=Hi%2C+I'm+Ignacio+%F0%9F%91%8B;Systems+Engineer;A+builder+who+trusts+in+AI" alt="Hi, I'm Ignacio" />
+<a href="https://jibaru.dev"><img src="./assets/header.svg" width="100%" alt="Ignacio Rueda — Software Engineer @ Clerk"/></a>
 
-<br/>
+<img src="./assets/rhythm.svg" width="100%" alt="Rhythm game: notes falling to the beat"/>
 
-<img src="https://skillicons.dev/icons?i=go,php,docker,aws,mysql,mongodb,redis&perline=7" alt="Go, PHP, Docker, AWS, MySQL, MongoDB, Redis" />
+<img src="./assets/stack.svg" width="100%" alt="Go, TypeScript, Next.js, React, Docker, MongoDB, MySQL, Redis, PHP, Gemini, Claude, Clerk"/>
 
-<br/><br/>
+<a href="https://jibaru.dev/about"><img src="./assets/now.svg" width="49%" alt="Now: Clerk, Crafter Station, Globant"/></a>
+<a href="https://jibaru.dev/about"><img src="./assets/wins.svg" width="49%" alt="Wins: Gemini CLI Desktop Challenge, Globant AI-Challenge, Cubepath hackathon"/></a>
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-00ADD8?style=flat-square&logo=googlechrome&logoColor=white)](https://jibaru.github.io/portfolio/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ignacior97/)
-[![X](https://img.shields.io/badge/X-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/IgnacioRuedaB)
-[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@pull-request)
-[![Medium](https://img.shields.io/badge/Medium-12100E?style=flat-square&logo=medium&logoColor=white)](https://ignacior97.medium.com)
-[![osu!](https://img.shields.io/badge/osu!-FF66AA?style=flat-square&logo=osu&logoColor=white)](https://osu.ppy.sh/users/5434405)
+<a href="https://github.com/crafter-station/elements"><img src="./assets/p-elements.svg" width="49%" alt="elements"/></a>
+<a href="https://github.com/Jibaru/termx"><img src="./assets/p-termx.svg" width="49%" alt="termx"/></a>
+<a href="https://www.githunter.dev"><img src="./assets/p-githunter.svg" width="49%" alt="githunter"/></a>
+<a href="https://github.com/Jibaru/MikuMikuCheat"><img src="./assets/p-miku.svg" width="49%" alt="MikuMikuCheat"/></a>
 
-<br/>
+<a href="https://jibaru.dev/talks"><img src="./assets/talks.svg" width="100%" alt="Talks"/></a>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Jibaru/Jibaru/output/snake-dark.svg" />
-  <img src="https://raw.githubusercontent.com/Jibaru/Jibaru/output/snake.svg" alt="Snake eating my contributions" />
-</picture>
+<a href="https://jibaru.dev"><img src="./assets/s-web.svg" width="40" alt="jibaru.dev"/></a>
+<a href="https://www.linkedin.com/in/ignacior97/"><img src="./assets/s-linkedin.svg" width="40" alt="LinkedIn"/></a>
+<a href="https://x.com/IgnacioRuedaB"><img src="./assets/s-x.svg" width="40" alt="X"/></a>
+<a href="https://youtube.com/@ignacio-rueda"><img src="./assets/s-youtube.svg" width="40" alt="YouTube"/></a>
+<a href="https://instagram.com/jibaru.dev"><img src="./assets/s-instagram.svg" width="40" alt="Instagram"/></a>
+<a href="https://stackoverflow.com/users/14657675/ignacior"><img src="./assets/s-stackoverflow.svg" width="40" alt="Stack Overflow"/></a>
+<a href="https://www.codechef.com/users/jibaru97"><img src="./assets/s-codechef.svg" width="40" alt="CodeChef"/></a>
 
 </div>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="96" viewBox="0 0 412 96" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace">
+<style>text{fill:#e6edf3} .m{fill:#8b9ba5} .d{fill:#4a5a63} .t{fill:#39C5BB} .p{fill:#E12885}</style>
+<rect x=".5" y=".5" width="411" height="95" rx="14" fill="#0f171c" stroke="#1c2a31"/>
+
+<g transform="translate(24 22) scale(0.6666666666666666)" fill="none" stroke="#39C5BB" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></g>
+<text x="48" y="36" font-size="15" font-weight="700">githunter</text>
+<text x="24" y="62" font-size="12" class="m">AI search for the right open-source talent</text>
+<circle cx="29" cy="78" r="4" fill="#39C5BB"/><text x="40" y="82" font-size="11" class="d">githunter.dev</text>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace">
+<style>text{fill:#e6edf3} .m{fill:#8b9ba5} .d{fill:#4a5a63} .t{fill:#39C5BB} .p{fill:#E12885}</style>
+<rect x=".5" y=".5" width="43" height="43" rx="14" fill="#0f171c" stroke="#1c2a31"/>
+<path transform="translate(12 12) scale(0.8333333333333334)" fill="#39C5BB" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+</svg>
