@@ -15,7 +15,7 @@ def icon_path(slug):
 import random
 rnd = random.Random(39)
 
-def frame(w, h, body, style="", tilt=0, tape=None, lit=0.0, avoid=(), pad=None, cap=None, photo="#eef7f6", grid=True):
+def frame(w, h, body, style="", tilt=0, tape=None, lit=0.0, avoid=(), pad=None, cap=None, photo="#eef7f6", grid=True, dots=True):
     """Card on a dot grid. With `cap` it becomes a polaroid: white frame, tinted photo, caption strip."""
     squares = []
     for gx in range(w // 14):
@@ -46,7 +46,7 @@ def frame(w, h, body, style="", tilt=0, tape=None, lit=0.0, avoid=(), pad=None, 
                 f'<text x="{ow-m-4}" y="{oh-16}" font-size="11" class="d" text-anchor="end">{cap[1]}</text>')
     else:
         card = (f'<rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="14" fill="{CARD}" stroke="{LINE}"/>'
-                f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="13" fill="url(#dg)"/>')
+                + (f'<rect x="1" y="1" width="{w-2}" height="{h-2}" rx="13" fill="url(#dg)"/>' if dots else ''))
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{ow+2*pad}" height="{oh+2*pad}" viewBox="0 0 {ow+2*pad} {oh+2*pad}" font-family="{FONT}">
 <style>text{{fill:{TXT}}} .m{{fill:{MUTED}}} .d{{fill:{DIM}}} .t{{fill:{TEAL}}} .p{{fill:{PINK}}}
 .lit{{opacity:0;animation-name:tw;animation-iteration-count:infinite;animation-timing-function:ease-in-out}}
@@ -197,7 +197,7 @@ for i, (vid, title, cap, rot, dx, dy, tape) in enumerate(VIDEOS):
 <defs><pattern id="dg" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1.4" fill="{LINE}"/></pattern><clipPath id="c"><rect x="10" y="10" width="{PW-20}" height="{(PW-20)*9/16:.1f}" rx="4"/></clipPath></defs>
 <g transform="translate({dx} {dy})"><g class="card">
 <rect x="3" y="6" width="{PW}" height="{PH}" rx="6" fill="{TXT}" opacity=".08"/>
-<rect x=".5" y=".5" width="{PW-1}" height="{PH-1}" rx="6" fill="{CARD}" stroke="{LINE}"/><rect x="1" y="1" width="{PW-2}" height="{PH-2}" rx="5" fill="url(#dg)"/>
+<rect x=".5" y=".5" width="{PW-1}" height="{PH-1}" rx="6" fill="{CARD}" stroke="{LINE}"/>
 <image href="data:image/jpeg;base64,{b64}" x="10" y="10" width="{PW-20}" height="{(PW-20)*9/16:.1f}" clip-path="url(#c)" preserveAspectRatio="xMidYMid slice"/>
 <circle cx="{cx}" cy="{10+(PW-20)*9/32:.1f}" r="15" fill="{CARD}" opacity=".9"/>
 <path d="M{cx-4} {10+(PW-20)*9/32-7:.1f}l11 7-11 7z" fill="{PINK}"/>
@@ -214,5 +214,5 @@ for n, slug in enumerate(["web", "linkedin", "x", "youtube", "instagram", "codec
         ic = line_icon("globe", 12, 12, 20)
     else:
         ic = brand_icon(LINKEDIN if slug == "linkedin" else icon_path(slug), 12, 12, 20)
-    save(f"s-{slug}.svg", frame(44, 44, ic, tilt=(-5, 4, -3, 5, -4, 3, -5)[n], pad=6))
+    save(f"s-{slug}.svg", frame(44, 44, ic, tilt=(-5, 4, -3, 5, -4, 3, -5)[n], pad=6, dots=False))
 print("ok")
