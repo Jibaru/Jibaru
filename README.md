@@ -9,10 +9,12 @@
 <a href="https://jibaru.dev/about"><img src="./assets/now.svg" width="49%" alt="Now: Clerk, Crafter Station, Globant"/></a>
 <a href="https://jibaru.dev/about"><img src="./assets/wins.svg" width="49%" alt="Wins: Gemini CLI Desktop Challenge, Globant AI-Challenge, Cubepath hackathon"/></a>
 
-<a href="https://github.com/crafter-station/elements"><img src="./assets/p-elements.svg" width="49%" alt="elements"/></a>
-<a href="https://github.com/Jibaru/termx"><img src="./assets/p-termx.svg" width="49%" alt="termx"/></a>
-<a href="https://www.githunter.dev"><img src="./assets/p-githunter.svg" width="49%" alt="githunter"/></a>
-<a href="https://github.com/Jibaru/MikuMikuCheat"><img src="./assets/p-miku.svg" width="49%" alt="MikuMikuCheat"/></a>
+<a href="https://www.youtube.com/watch?v=6h_7gzUso1I"><img src="./assets/v1.svg" width="32%" alt="IA Hackatón 2025"/></a>
+<a href="https://www.youtube.com/watch?v=Z7_gMHvuBEg"><img src="./assets/v2.svg" width="32%" alt="Charla en la UTEC"/></a>
+<a href="https://www.youtube.com/watch?v=vN_mVyPbiVU"><img src="./assets/v3.svg" width="32%" alt="OpenAI Build Week"/></a><br/>
+<a href="https://www.youtube.com/watch?v=7FsoogoVzQY"><img src="./assets/v4.svg" width="32%" alt="v0: Zero to Agent"/></a>
+<a href="https://www.youtube.com/watch?v=qk8JgrPiKa4"><img src="./assets/v5.svg" width="32%" alt="Café Cursor Lima"/></a>
+<a href="https://www.youtube.com/watch?v=I6-iZwVivGc"><img src="./assets/v6.svg" width="32%" alt="Tallercito"/></a>
 
 <a href="https://jibaru.dev/talks"><img src="./assets/talks.svg" width="100%" alt="Talks"/></a>
 

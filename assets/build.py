@@ -3,9 +3,9 @@ import re, sys, urllib.request, pathlib
 
 OUT = pathlib.Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
 
-BG, CARD, LINE = "#0b1014", "#0f171c", "#1c2a31"
-TXT, MUTED, DIM = "#e6edf3", "#8b9ba5", "#4a5a63"
-TEAL, PINK = "#39C5BB", "#E12885"
+BG, CARD, LINE = "#e6f4f2", "#fbfefd", "#cfe3e0"
+TXT, MUTED, DIM = "#13292b", "#557073", "#8aa3a5"
+TEAL, PINK = "#1fa99e", "#e12885"
 FONT = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace"
 
 def icon_path(slug):
@@ -153,18 +153,37 @@ list_card("wins.svg", "trophy", "WINS", [
     ("Cubepath x midudev Hackathon", "finalist with meet.up", "top"),
 ], 210)
 
-# ---------- project cards ----------
-def project(name, title, desc, meta, lang_col=TEAL):
-    save(name, frame(CW, 96, f'''
-{line_icon("code", 24, 22, 16)}
-<text x="48" y="36" font-size="15" font-weight="700">{esc(title)}</text>
-<text x="24" y="62" font-size="12" class="m">{esc(desc)}</text>
-<circle cx="29" cy="78" r="4" fill="{lang_col}"/><text x="40" y="82" font-size="11" class="d">{esc(meta)}</text>'''))
-
-project("p-elements.svg", "crafter-station/elements", "full-stack shadcn/ui blocks: auth, payments, AI", "TypeScript  ·  ★ 569")
-project("p-termx.svg", "termx", "a terminal for running many Claude Code sessions", "Rust", PINK)
-project("p-githunter.svg", "githunter", "AI search for the right open-source talent", "githunter.dev")
-project("p-miku.svg", "MikuMikuCheat", "cheat your interview, but with a vocaloid", "TypeScript", PINK)
+# ---------- video gallery: scattered polaroids ----------
+import base64
+VIDEOS = [  # (youtube id, title, caption, rotation, dx, dy, tape color)
+    ("6h_7gzUso1I", "IA Hackatón 2025", "el mayor evento tech del Perú", -4, 10, 18, TEAL),
+    ("Z7_gMHvuBEg", "Charla en la UTEC", "Tech Leaders 2026", 3, 26, 12, PINK),
+    ("vN_mVyPbiVU", "OpenAI Build Week", "hosteamos el evento en Lima", -2, 14, 26, TEAL),
+    ("7FsoogoVzQY", "v0: Zero to Agent", "vlog · Lima", 2.5, 24, 22, PINK),
+    ("qk8JgrPiKa4", "Café Cursor Lima", "Cursor patrocinó el evento", -3.5, 12, 12, TEAL),
+    ("I6-iZwVivGc", "Tallercito", "nuevos amigos y comida japonesa", 4, 22, 16, PINK),
+]
+PW, PH = 230, 190  # polaroid size
+for i, (vid, title, cap, rot, dx, dy, tape) in enumerate(VIDEOS):
+    req = urllib.request.Request(f"https://i.ytimg.com/vi/{vid}/mqdefault.jpg", headers={"User-Agent": "curl/8"})
+    b64 = base64.b64encode(urllib.request.urlopen(req).read()).decode()
+    cx, cy = PW / 2, PH / 2
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="276" height="244" viewBox="0 0 276 244" font-family="{FONT}">
+<style>text{{fill:{TXT}}} .m{{fill:{MUTED}}}
+.card{{transform-box:fill-box;transform-origin:50% 50%;animation:sway 7s ease-in-out {-i*1.3:.1f}s infinite alternate}}
+@keyframes sway{{from{{transform:rotate({rot}deg) translateY(0)}}to{{transform:rotate({rot*0.55:.2f}deg) translateY(-4px)}}}}</style>
+<defs><clipPath id="c"><rect x="10" y="10" width="{PW-20}" height="{(PW-20)*9/16:.1f}" rx="4"/></clipPath></defs>
+<g transform="translate({dx} {dy})"><g class="card">
+<rect x="3" y="6" width="{PW}" height="{PH}" rx="6" fill="{TXT}" opacity=".08"/>
+<rect x=".5" y=".5" width="{PW-1}" height="{PH-1}" rx="6" fill="{CARD}" stroke="{LINE}"/>
+<image href="data:image/jpeg;base64,{b64}" x="10" y="10" width="{PW-20}" height="{(PW-20)*9/16:.1f}" clip-path="url(#c)" preserveAspectRatio="xMidYMid slice"/>
+<circle cx="{cx}" cy="{10+(PW-20)*9/32:.1f}" r="15" fill="{CARD}" opacity=".9"/>
+<path d="M{cx-4} {10+(PW-20)*9/32-7:.1f}l11 7-11 7z" fill="{PINK}"/>
+<text x="12" y="{PH-38}" font-size="13" font-weight="700">{esc(title)}</text>
+<text x="12" y="{PH-19}" font-size="10.5" class="m">{esc(cap)}</text>
+<rect x="{cx-26}" y="-7" width="52" height="16" rx="2" fill="{tape}" opacity=".55" transform="rotate({-rot*1.5:.1f} {cx} 0)"/>
+</g></g></svg>'''
+    save(f"v{i+1}.svg", svg)
 
 # ---------- talks ----------
 talks = [
